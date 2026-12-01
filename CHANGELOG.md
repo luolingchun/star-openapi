@@ -1,5 +1,10 @@
 ## v0.9.8 2026-10-10
 
+- fix-request-in-parameters by @luolingchun in #34
+- Fix `summary` and `description` in `__doc__` by @luolingchun in #35
+
+## v0.9.8 2026-10-10
+
 - Fix non-strict value in form by @luolingchun in #25
 
 ## v0.9.7 2026-08-01

@@ -27,7 +27,7 @@ Commands:
 You can use `--app` to specify the location of the app, or you can use `--verbose` to print error details.
 
 ```shell
-> star --verbose -app module:app    
+> star --verbose --app module:app
 Traceback (most recent call last):
   File "D:\workspace\star-api-demo\.venv\Lib\site-packages\star_openapi\cli.py", line 450, in _load_app
     importlib.import_module(module)

@@ -71,15 +71,64 @@ async def create_book(body: BookBody):
 
 ### header
 
-Receive request headers.
+Receive request headers. Declare a `BaseModel` and name the parameter `header`:
+
+```python
+class BookHeader(BaseModel):
+    api_key: str
+    x_token: str = Field(..., alias="x-token")
+
+
+@app.get("/book")
+async def get_book(header: BookHeader):
+    ...
+```
+
+How header fields map to HTTP headers:
+
+- Field names are matched **case-insensitively** (`api_key` reads `api_key` / `Api_Key` etc.).
+- Use `Field(alias="...")` for names that are not valid Python identifiers, such as `x-token`.
+- With `model_config = {"populate_by_name": True}`, both the alias and the field name are accepted.
+
+!!! note
+
+    Extra headers present in the request are also passed to the model, so they are available if your model allows
+    extra fields. See `tests/test_header.py` for runnable examples.
 
 ### cookie
 
-Receive request cookies.
+Receive request cookies. Declare a `BaseModel` and name the parameter `cookie`:
+
+```python
+class BookCookie(BaseModel):
+    token: str | None = None
+
+
+@app.post("/book")
+async def create_book(cookie: BookCookie):
+    ...
+```
+
+Cookie field names map directly to the request's cookie keys (case-sensitive), and the model is validated with
+`cookie.model_validate(request.cookies)`. See `tests/test_cookie.py` for a runnable example.
 
 ### request
 
-Receive request from **starlette.requests.Request**.
+To access the raw Starlette request, add a parameter literally named `request` and annotate it with
+`starlette.requests.Request`. It is injected automatically alongside the other validated models:
+
+```python
+from starlette.requests import Request
+
+
+@app.get("/book")
+async def get_book(request: Request, query: BookQuery):
+    user_agent = request.headers.get("user-agent")
+    ...
+```
+
+The injection is triggered by the parameter **name** `request`, not its position, so it can appear anywhere in the
+signature.
 
 ## Request model
 
@@ -105,7 +154,8 @@ class BookQuery(BaseModel):
     author: str = Field(None, description="Author", json_schema_extra={"deprecated": True})
 ```
 
-Magic:
+Magic: in the Swagger UI parameter table, `age` is marked `required` (integer, query) and shows `Example: 3`, while
+`author` (string, query) is marked `deprecated`.
 
 ![](../assets/Snipaste_2022-09-04_10-10-03.png)
 
@@ -121,6 +171,7 @@ Sometimes, you may need to customize the Content-Type in the request body.
     content type wants to be the same.
 
 ```python
+import uvicorn
 from pydantic import BaseModel
 from starlette.requests import Request
 from starlette.responses import JSONResponse

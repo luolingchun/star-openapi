@@ -27,6 +27,10 @@ if __name__ == '__main__':
 
 run it, and go to http://127.0.0.1:8000/openapi, you will see the documentation.
 
+The page at `/openapi` lists the documentation UIs whose plugins are installed — Swagger, Redoc, RapiDoc, RapiPdf,
+Scalar, and Elements — each shown as a tile you can click to open that UI. No UI is bundled in the core; the tiles
+appear only after installing the corresponding optional plugins.
+
 ![openapi](../assets/openapi-all.png)
 
 ## security_schemes
@@ -84,15 +88,18 @@ security = [{"jwt": []}]
 app = OpenAPI(info=info, security_schemes=security_schemes)
 ```
 
-Second, add pass the [**security**](./Route_Operation.md#security) to your api, like this:
+Second, pass the [**security**](./Route_Operation.md#security) to your API, like this:
 
 ```python hl_lines="1"
 @app.get('/book/{id}', tags=[book_tag], security=security)
-async def get_book(path: Path, query: BookBody):
+async def get_book(path: BookPath, query: BookBody):
     ...
 ```
 
 result:
+
+The Swagger UI now shows an `Authorize` button. Clicking it opens an "Available authorizations" dialog listing the
+configured scheme (here `jwt (http, Bearer)`) with a value field to enter the token.
 
 ![image-20210525165350520](../assets/image-20210525165350520.png)
 

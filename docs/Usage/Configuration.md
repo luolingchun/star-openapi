@@ -1,98 +1,108 @@
-star-openapi provides various configurations that you can use to customize the behavior of the API documentation and UI.
+star-openapi provides configuration keys for customizing the API documentation UIs.
 
-## SWAGGER_HTML_STRING
+!!! important
 
-You can customize the custom behavior of this template.
+    These keys are read by the optional **UI plugins**, not by the `star-openapi` core. A key only takes effect when its
+    corresponding plugin is installed, for example `pip install -U star-openapi[swagger]`. See
+    [UI Templates](UI_Templates.md) for the full list of plugins.
 
-You can find the default `SWAGGER_HTML_STRING` in the star-openapi source code.
-
-## SWAGGER_CONFIG
-
-You can change the default behavior of the Swagger UI.
+Configuration is stored on `app.config`, which is a `dict` (a `Config` instance). Set keys before the first request:
 
 ```python
 from star_openapi import OpenAPI
 
-app = OpenAPI(info=info)
+app = OpenAPI(info={"title": "My API", "version": "1.0.0"})
+app.config["SWAGGER_CONFIG"] = {"docExpansion": "none"}
+```
 
+Each UI plugin reads only its own keys, listed below.
+
+## Swagger (plugin: `star-openapi-swagger`)
+
+### SWAGGER_HTML_STRING
+
+Override the HTML template used by Swagger UI. The default `swagger_html_string` lives in the plugin source code
+(`star_openapi_swagger/templates.py`).
+
+### SWAGGER_CONFIG
+
+Change the default behavior of Swagger UI.
+
+```python
 app.config["SWAGGER_CONFIG"] = {
     "docExpansion": "none",
-    "validatorUrl": "https://www.b.com"
+    "validatorUrl": "https://www.b.com",
 }
 ```
 
 [More configuration options for Swagger UI](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/configuration.md).
 
-## OAUTH_CONFIG
+### OAUTH_CONFIG
 
-You can configure OAuth 2.0 authorization for Swagger UI.
+Configure OAuth 2.0 authorization for Swagger UI.
 
 ```python
-from star_openapi import OpenAPI
-
-app = OpenAPI(info=info)
-
 app.config["OAUTH_CONFIG"] = {"clientId": "xxx", "clientSecret": "xxx"}
 ```
 
-[More configuration options for Swagger UI](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/oauth2.md).
+[More configuration options for Swagger UI OAuth 2.0](https://github.com/swagger-api/swagger-ui/blob/master/docs/usage/oauth2.md).
 
-## SCALAR_HTML_STRING
+## Redoc (plugin: `star-openapi-redoc`)
 
-You can customize the custom behavior of this template.
+### REDOC_HTML_STRING
 
-You can find the default `SCALAR_HTML_STRING` in the star-openapi source code.
+Override the HTML template used by Redoc. The default lives in the plugin source code.
 
-## SCALAR_CONFIG
+### REDOC_CONFIG
 
-You can change the default behavior of the Scalar UI.
-
-[More configuration options for Swagger UI](https://github.com/scalar/scalar/blob/main/documentation/configuration.md).
-
-## REDOC_HTML_STRING
-You can customize the custom behavior of this template.
-
-You can find the default `REDOC_HTML_STRING` in the star-openapi source code.
-
-## REDOC_CONFIG
-
-You can change the default behavior of the Redoc UI.
+Change the default behavior of Redoc UI.
 
 [More configuration options for Redoc UI](https://github.com/Redocly/redoc/blob/main/docs/config.md).
 
-## RAPIDOC_HTML_STRING
+## RapiDoc (plugin: `star-openapi-rapidoc`)
 
-You can customize the custom behavior of this template.
+### RAPIDOC_HTML_STRING
 
-You can find the default `RAPIDOC_HTML_STRING` in the star-openapi source code.
+Override the HTML template used by RapiDoc. The default lives in the plugin source code.
 
-## RAPIDOC_CONFIG
+### RAPIDOC_CONFIG
 
-You can change the default behavior of the Rapidoc UI.
+Change the default behavior of RapiDoc UI.
 
-[More configuration options for Rapidoc UI](https://rapidocweb.com/examples.html).
+[More configuration options for RapiDoc UI](https://rapidocweb.com/examples.html).
 
-## RAPIPDF_HTML_STRING
+## RapiPdf (plugin: `star-openapi-rapipdf`)
 
-You can customize the custom behavior of this template.
+### RAPIPDF_HTML_STRING
 
-You can find the default `RAPIPDF_HTML_STRING` in the star-openapi source code.
+Override the HTML template used by RapiPdf. The default lives in the plugin source code.
 
-## RAPIPDF_CONFIG
+### RAPIPDF_CONFIG
 
-You can change the default behavior of the Rapipdf UI.
+Change the default behavior of RapiPdf UI.
 
-[More configuration options for Rapipdf UI](https://mrin9.github.io/RapiPdf/).
+[RapiPdf documentation](https://mrin9.github.io/RapiPdf/).
 
-## ELEMENTS_HTML_STRING
+## Scalar (plugin: `star-openapi-scalar`)
 
-You can customize the custom behavior of this template.
+### SCALAR_HTML_STRING
 
-You can find the default `ELEMENTS_HTML_STRING` in the star-openapi source code.
+Override the HTML template used by Scalar. The default lives in the plugin source code.
 
+### SCALAR_CONFIG
 
-## ELEMENTS_CONFIG
+Change the default behavior of Scalar UI.
 
-You can change the default behavior of the Elements UI.
+[More configuration options for Scalar UI](https://github.com/scalar/scalar/blob/main/documentation/configuration.md).
 
-[More configuration options for Rapipdf UI](https://github.com/stoplightio/elements/blob/main/docs/getting-started/elements/elements-options.md).
+## Elements (plugin: `star-openapi-elements`)
+
+### ELEMENTS_HTML_STRING
+
+Override the HTML template used by Elements. The default lives in the plugin source code.
+
+### ELEMENTS_CONFIG
+
+Change the default behavior of Elements UI.
+
+[More configuration options for Elements UI](https://github.com/stoplightio/elements/blob/main/docs/getting-started/elements/elements-options.md).

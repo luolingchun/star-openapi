@@ -72,7 +72,7 @@ You can install all of these with `pip install star-openapi[swagger,redoc,rapido
 
 ## A Simple Example
 
-Here's a simple example, further go to the [Example](https://luolingchun.github.io/star-openapi/v0.x/Example/).
+Here's a simple example, further go to the [Example](https://luolingchun.github.io/star-openapi/Example/).
 
 ```python
 import uvicorn
@@ -116,6 +116,6 @@ to http://127.0.0.1:8000/openapi.
 > `pip install -U star-openapi[swagger,redoc,rapidoc,rapipdf,scalar,elements]`
 >
 > More optional ui templates goto the document
-> about [UI_Templates](https://luolingchun.github.io/star-openapi/v0.x/Usage/UI_Templates/).
+> about [UI_Templates](https://luolingchun.github.io/star-openapi/Usage/UI_Templates/).
 
 ![openapi](https://raw.githubusercontent.com/luolingchun/star-openapi/main/docs/assets/openapi-all.png)

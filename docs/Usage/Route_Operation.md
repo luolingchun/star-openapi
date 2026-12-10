@@ -13,7 +13,8 @@ async def get_book():
     ...
 ```
 
-and then you will get the magic.
+and then you will get the magic. In the Swagger UI, the API title and version appear at the top, and operations are
+grouped under collapsible sections named after each tag (here `book — Some Book`).
 
 ![image-20210525160744617](../assets/image-20210525160744617.png)
 
@@ -49,6 +50,9 @@ async def get_book(path: BookPath, query: BookBody):
 
 ![image-20210605115557426](../assets/image-20210605115557426.png)
 
+The Swagger UI operation row shows `GET /book/{bid}` with the first docstring line as the summary (`Get book`) and the
+remaining lines as the description (`Get some book by id, like: http://localhost:8000/book/3`).
+
 Now keyword parameters `summary` and `description` is supported, it will be take first.
 
 ```python hl_lines="1"
@@ -60,6 +64,8 @@ def get_book(path: BookPath, query: BookBody):
     """
     return {"code": 0, "message": "ok", "data": {}}
 ```
+
+The UI now displays `new summary` and `new description` from the keyword arguments instead of the docstring.
 
 ![Snipaste_2022-03-19_15-10-06.png](../assets/Snipaste_2022-03-19_15-10-06.png)
 
@@ -111,8 +117,15 @@ You can set a custom callback to automatically set `operation_id` for an api (op
 Just add a `operation_id_callback` param to the constructor of  `OpenAPI` or `APIRouter`.
 The example shows setting the default `operation_id` to be the function name, in this case `create_book`.
 
+The callback keyword arguments differ by the object you configure it on:
+
+- `APIRouter` calls it with `url_prefix`, `name`, `path`, and `method`.
+- `OpenAPI` calls it with only `name`, `path`, and `method` (no `url_prefix`).
+
+Declare all four parameters with defaults, as shown above, so the same callback works in both places.
+
 ```python hl_lines="6"
-def get_operation_id_for_path(*, bp_name: str = None, name: str, path: str, method: str) -> str:
+def get_operation_id_for_path(*, url_prefix: str = "", name: str = "", path: str = "", method: str = "") -> str:
     return name
 
 api = APIRouter(url_prefix='/api', operation_id_callback=get_operation_id_for_path)
@@ -138,7 +151,7 @@ pass the **security** to your api, like this:
 
 ```python hl_lines="1"
 @app.get('/book/{id}', tags=[book_tag], security=security)
-async def get_book(path: Path, query: BookBody):
+async def get_book(path: BookPath, query: BookBody):
     ...
 ```
 
@@ -274,7 +287,7 @@ async def get_book():
     return {"code": 0, "message": "ok"}
 
 
-app.include_router(api)
+app.register_api(api)
 ```
 
 ## doc_ui

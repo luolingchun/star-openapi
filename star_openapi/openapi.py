@@ -256,7 +256,7 @@ class OpenAPI(Starlette):
         Register an APIRouter.
 
         Args:
-            api: The APIBlueprint instance to register.
+            api: The APIRouter instance to register.
         """
         for tag in api.tags:
             if tag.name not in self.tag_names:

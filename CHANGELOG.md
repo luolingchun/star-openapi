@@ -1,4 +1,4 @@
-## v0.9.8 2026-10-10
+## v0.9.9 2026-12-01
 
 - fix-request-in-parameters by @luolingchun in #34
 - Fix `summary` and `description` in `__doc__` by @luolingchun in #35

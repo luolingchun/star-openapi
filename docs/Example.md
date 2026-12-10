@@ -112,7 +112,7 @@ async def get_book(path: BookPath):
     http://localhost:8000/book/3
     """
     if path.id == 4:
-        return NotFoundResponse().model_dump_json(), 404
+        return JSONResponse(status_code=404, content=NotFoundResponse().model_dump())
     return JSONResponse({"code": 0, "message": "ok", "data": {"id": path.id, "age": 3, "author": "no"}})
 
 
@@ -209,8 +209,8 @@ async def get_api2():
 
 api1.register_api(api2)
 
+# Only the parent router needs to be registered on the app; api2 is reachable at /api1/api2/.
 app.register_api(api1)
-app.register_api(api2)
 
 if __name__ == "__main__":
     print(app.routes)
@@ -282,7 +282,7 @@ async def websocket_endpoint(websocket: WebSocket):
 
 
 if __name__ == "__main__":
-    uvicorn.run("websocket:app", reload=True)
+    uvicorn.run(app)
 ```
 
 ## A complete project

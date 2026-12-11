@@ -1,27 +1,38 @@
 # star-openapi
 
-> A lightweight async web API framework based on Starlette, using Pydantic v2 for validation and generating OpenAPI 3.1.0 documentation. Python 3.11+.
+> A lightweight async web API framework based on Starlette, using Pydantic v2 for validation and generating OpenAPI 3.1.0 documentation. Python 3.11+. Source: https://github.com/luolingchun/star-openapi
 
-star-openapi provides declarative route decorators, request validation from headers/cookies/path/query/form/body, pluggable documentation UIs (Swagger, Redoc, RapiDoc, RapiPdf, Scalar, Elements via optional plugins), WebSocket support, and a `star` CLI. Source: https://github.com/luolingchun/star-openapi
+star-openapi provides declarative route decorators, request validation from headers/cookies/path/query/form/body, pluggable documentation UIs (Swagger, Redoc, RapiDoc, RapiPdf, Scalar, Elements via optional plugins), WebSocket support, and a `star` CLI.
 
-## Documentation
+## Primary sources
 
-- [README](https://luolingchun.github.io/star-openapi/): overview, installation, minimal example.
+- [AGENTS.md](https://github.com/luolingchun/star-openapi/blob/main/AGENTS.md): architecture, conventions, commands, and git workflow for coding agents.
+- [README.md](https://github.com/luolingchun/star-openapi/blob/main/README.md): project summary, installation, and minimal examples.
 - [Quickstart](https://luolingchun.github.io/star-openapi/Quickstart/): minimal app, REST endpoints, APIRouter, nested routers, WebSocket.
-- [Specification](https://luolingchun.github.io/star-openapi/Usage/Specification/): the generated OpenAPI document and its structure.
+- [Core Concepts](https://luolingchun.github.io/star-openapi/Core_Concepts/): building blocks and request/documentation lifecycles.
+- [Parameter Contract](https://luolingchun.github.io/star-openapi/Usage/Parameter_Contract/): reserved parameter names and validation behavior.
+- [Configuration Precedence](https://luolingchun.github.io/star-openapi/Usage/Configuration_Precedence/): merge rules for app, router, and endpoint options.
+- [Troubleshooting](https://luolingchun.github.io/star-openapi/Troubleshooting/): common problems and fixes.
+
+## Usage
+
+- [Specification](https://luolingchun.github.io/star-openapi/Usage/Specification/): the generated OpenAPI document, security, validation errors.
 - [Request](https://luolingchun.github.io/star-openapi/Usage/Request/): header, cookie, path, query, form, body injection and Pydantic models.
 - [Response](https://luolingchun.github.io/star-openapi/Usage/Response/): response models and custom content types.
 - [Route operation](https://luolingchun.github.io/star-openapi/Usage/Route_Operation/): tags, summary/description, security, operation IDs, servers, extensions, doc_ui.
+- [Model Config](https://luolingchun.github.io/star-openapi/Usage/Model_Config/): Pydantic model config used by schema generation.
 - [Configuration](https://luolingchun.github.io/star-openapi/Usage/Configuration/): UI plugin configuration keys (`SWAGGER_CONFIG`, `OAUTH_CONFIG`, etc.).
 - [UI templates](https://luolingchun.github.io/star-openapi/Usage/UI_Templates/): installing and choosing documentation UI plugins.
 - [CLI](https://luolingchun.github.io/star-openapi/Usage/CLI/): `star` command and custom commands.
 - [Example](https://luolingchun.github.io/star-openapi/Example/): complete runnable examples.
-- [OpenAPI reference](https://luolingchun.github.io/star-openapi/Reference/OpenAPI/): constructor parameters and methods.
-- [APIRouter reference](https://luolingchun.github.io/star-openapi/Reference/APIRouter/): constructor parameters and methods.
-- [Models reference](https://luolingchun.github.io/star-openapi/Reference/Models/): OpenAPI 3.1.0 Pydantic models.
+
+## Reference
+
+- [OpenAPI](https://luolingchun.github.io/star-openapi/Reference/OpenAPI/): constructor parameters and methods.
+- [APIRouter](https://luolingchun.github.io/star-openapi/Reference/APIRouter/): constructor parameters and methods.
+- [Models](https://luolingchun.github.io/star-openapi/Reference/Models/): OpenAPI 3.1.0 Pydantic models.
+
+## Contributing
+
 - [Changelog](https://luolingchun.github.io/star-openapi/Changelog/): release history.
-- [Contributing](https://luolingchun.github.io/star-openapi/Contributing/): setup, tests, lint, docs build.
-
-## Source files
-
-- [AGENTS.md](https://github.com/luolingchun/star-openapi/blob/main/AGENTS.md): architecture, conventions, commands for AI assistants and contributors.
+- [CONTRIBUTING.md](https://github.com/luolingchun/star-openapi/blob/main/CONTRIBUTING.md): setup, tests, lint, type checks, and docs build.

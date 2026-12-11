@@ -118,6 +118,12 @@ added or renamed.
   docstrings. Use "OpenAPI specification" for the document and "OpenAPI UI" for the rendered docs pages.
 - **Don't rely on screenshots alone.** Images are not readable by assistive tools or LLMs; whenever a screenshot shows
   a behavior, describe the behavior in words next to it.
+- **Keep the conceptual pages in sync with code.** `docs/Core_Concepts.md` (building blocks, request/document
+  lifecycles), `docs/Usage/Parameter_Contract.md` (reserved parameter names), and
+  `docs/Usage/Configuration_Precedence.md` describe behavior that spans several modules. Verify merge rules and
+  lifecycles against the source with a small runtime script before editing them — do not copy wording from the
+  sibling `flask-openapi` project, whose merge rules differ (e.g. app-level `responses` do not apply to routes
+  collected from an `APIRouter` here). Register any new page in `zensical.toml` nav and in `docs/llms.txt`.
 - **Verify before committing.** Parse Python code blocks (e.g. `ast.parse`) and run `uv run zensical build`; CI does not
   build the docs, so this check is manual.
 

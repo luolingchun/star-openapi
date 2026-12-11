@@ -15,25 +15,34 @@ edit_uri = "edit/main/docs"
 
 nav = [
     { "Home" = "index.md" },
-    { "Quickstart" = "Quickstart.md" },
+    { "Getting Started" = [
+        { "Quickstart" = "Quickstart.md" },
+        { "Core Concepts" = "Core_Concepts.md" },
+        { "Example" = "Example.md" },
+    ] },
     { "Usage" = [
+        { "Parameter Contract" = "Usage/Parameter_Contract.md" },
+        { "Configuration Precedence" = "Usage/Configuration_Precedence.md" },
         { "Specification" = "Usage/Specification.md" },
         { "Request" = "Usage/Request.md" },
         { "Response" = "Usage/Response.md" },
         { "Route Operation" = "Usage/Route_Operation.md" },
+        { "Model Config" = "Usage/Model_Config.md" },
         { "Configuration" = "Usage/Configuration.md" },
         { "UI Templates" = "Usage/UI_Templates.md" },
         { "CLI" = "Usage/CLI.md" },
+        { "Troubleshooting" = "Troubleshooting.md" },
     ] },
-    { "Example" = "Example.md" },
     { "API Reference" = [
         { "OpenAPI" = "Reference/OpenAPI.md" },
         { "APIRouter" = "Reference/APIRouter.md" },
         { "Models" = "Reference/Models.md" },
     ] },
-    { "LICENSE" = "LICENSE.md" },
-    { "Changelog" = "Changelog.md" },
-    { "Contributing" = "Contributing.md" },
+    { "Project" = [
+        { "LICENSE" = "LICENSE.md" },
+        { "Changelog" = "Changelog.md" },
+        { "Contributing" = "Contributing.md" },
+    ] },
 ]
 
 [project.theme]
@@ -44,6 +53,7 @@ favicon = "images/logo-blue.svg"
 
 features = [
     "navigation.tabs",
+    "navigation.sections",
     "navigation.instant",
     "navigation.instant.prefetch",
     "navigation.tracking",

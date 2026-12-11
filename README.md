@@ -70,6 +70,14 @@ You can install all of these with `pip install star-openapi[swagger,redoc,rapido
 
 </details>
 
+## Documentation Map
+
+- [Quickstart](https://luolingchun.github.io/star-openapi/Quickstart/) - runnable examples for the main features.
+- [Core Concepts](https://luolingchun.github.io/star-openapi/Core_Concepts/) - components and lifecycles.
+- [Parameter Contract](https://luolingchun.github.io/star-openapi/Usage/Parameter_Contract/) - reserved request parameter names.
+- [Configuration Precedence](https://luolingchun.github.io/star-openapi/Usage/Configuration_Precedence/) - how app, router, and endpoint options merge.
+- [Troubleshooting](https://luolingchun.github.io/star-openapi/Troubleshooting/) - common setup and behavior issues.
+
 ## A Simple Example
 
 Here's a simple example, further go to the [Example](https://luolingchun.github.io/star-openapi/Example/).

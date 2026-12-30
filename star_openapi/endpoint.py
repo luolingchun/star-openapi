@@ -31,7 +31,7 @@ def create_endpoint(
             form=form,
             body=body,
         )
-        if "request" in inspect.signature(func).parameters:
+        if "request" in inspect.signature(func, follow_wrapped=False).parameters:
             kwargs["request"] = request
         if iscoroutinefunction(func):
             return await func(**kwargs)
